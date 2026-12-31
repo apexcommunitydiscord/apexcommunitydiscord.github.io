@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Apex Community</title>
+<meta name="claude:search" content="Site de la communauté Discord Apex Community : présentation du serveur multigaming, de ses salons vocaux par jeu et de sa sécurité. Une page d’accueil avec texte qui défile et une documentation en tuiles : introduction, bonnes manières, DropIn pour trouver des partenaires de jeu et SyncHelp pour l’entraide. Design animé bleu nuit et cyan avec menu latéral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Contrail+One&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--bg:#f3f8ff;--sf:#fff;--tx:#0b1b3a;--mu:#51607f;--ln:#d6e2f5;--ac:#0a6fc2;--sb:#061433;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050d24;--sf:#0b1a3f;--tx:#eaf3ff;--mu:#9fb3d6;--ln:#1a2e5e;--ac:#58d0e0;--sb:#030a1c}}
+:root[data-theme="dark"]{--bg:#050d24;--sf:#0b1a3f;--tx:#eaf3ff;--mu:#9fb3d6;--ln:#1a2e5e;--ac:#58d0e0;--sb:#030a1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+.brand{font:400 1.5rem/1 "Contrail One","Barlow Condensed","Arial Narrow",Impact,sans-serif;color:#fff;letter-spacing:.03em;text-transform:uppercase}
+.brand i{color:#7fdcdc;font-style:inherit}
+.side{position:fixed;inset:0 auto 0 0;width:260px;background:var(--sb);padding:calc(24px + env(safe-area-inset-top,0px)) 16px 16px;display:flex;flex-direction:column;gap:6px;z-index:30;transition:transform .25s}
+.side .brand{font-size:2rem;margin:0 8px 20px}
+.side a{color:#cfe3ff;text-decoration:none;padding:12px 14px;border-radius:10px;font-weight:600;transition:transform .2s,background .2s}
+.side a:hover{transform:translateX(4px)}
+.side a:hover,.side a.on{background:rgba(127,220,220,.15);color:#fff}
+.side a.on{box-shadow:inset 3px 0 #7fdcdc}
+.side .join{margin-top:auto;background:linear-gradient(90deg,#0a74c9,#2cc4d4,#0a74c9);background-size:200% 100%;animation:sh 4s linear infinite;color:#fff;text-align:center}
+.side::after{content:"v1.0 // apex.community";font:.72rem var(--mono);color:#6f8cc0;padding:12px 14px 0}
+.top{display:none}
+#ov{display:none}
+main{margin-left:260px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#020a2e 0%,#003f7d 40%,#0a74c9 65%,#2cc4d4 100%);background-size:220% 220%;animation:gs 14s ease-in-out infinite;color:#fff;text-align:center;padding:90px 24px 80px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:fl 12s ease-in-out infinite}
+.hero::before{width:340px;height:340px;background:#2cc4d4;left:-90px;top:-70px}
+.hero::after{width:300px;height:300px;background:#0a74c9;right:-70px;bottom:-90px;animation-delay:-6s}
+.hero>*{position:relative;z-index:1}
+.tag{display:inline-block;font:600 .8rem var(--mono);color:#7fdcdc;border:1px solid rgba(127,220,220,.4);border-radius:99px;padding:4px 14px;margin-bottom:18px;background:rgba(0,0,0,.25)}
+.term{display:inline-block;text-align:left;margin-top:30px;padding:14px 18px;border-radius:12px;background:rgba(2,10,46,.55);border:1px solid rgba(127,220,220,.25);font:.85rem/1.7 var(--mono);color:#cfe3ff;backdrop-filter:blur(6px)}
+.term i{color:#7fdcdc;font-style:normal;margin-right:6px}
+.term b{color:#6ee7a8}
+.hero .brand{font-size:clamp(3rem,10vw,6rem);line-height:.95;display:block;text-shadow:0 0 45px rgba(127,220,220,.5)}
+.hero .brand i{display:block;font-size:.55em;letter-spacing:.08em}
+.type{font:600 clamp(.95rem,3vw,1.35rem)/1.5 var(--mono);margin:28px auto 8px;min-height:3em;max-width:680px}
+.type b{color:#7fdcdc}
+.caret{display:inline-block;width:2px;height:1.1em;background:#7fdcdc;vertical-align:-.15em;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,#0a74c9,#2cc4d4,#0a74c9);background-size:200% 100%;color:#fff;border:0;cursor:pointer;font-size:1rem;transition:background-position .4s,transform .2s,box-shadow .2s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 8px 24px -6px rgba(44,196,212,.6)}
+.btn.alt{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+h2{font:italic 800 2.2rem/1.1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0 0 8px;display:inline-block;background:linear-gradient(90deg,var(--ac),#1fa9b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2::before{content:"// ";font:600 .5em var(--mono);opacity:.7}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+h2+p{color:var(--mu);margin:0 0 24px}
+section.blk{margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;transition:opacity .6s,transform .35s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:#2cc4d4;box-shadow:0 14px 34px -14px rgba(44,196,212,.55)}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.card p,.card li{color:var(--mu);margin:0}
+.card ul{margin:0;padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;font:600 .82rem var(--mono);transition:transform .2s,border-color .2s,box-shadow .2s}
+.chips span:hover{transform:translateY(-3px) scale(1.04);border-color:#2cc4d4;box-shadow:0 6px 16px -6px rgba(44,196,212,.6)}
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 14px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0a74c9,#2cc4d4);color:#fff;font-weight:800;display:grid;place-items:center}
+.tpl{background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:12px;padding:16px;white-space:pre-wrap;font:.95rem/1.7 ui-monospace,Menlo,Consolas,monospace;margin:0 0 12px;overflow-x:auto}
+.cta{text-align:center;background:linear-gradient(135deg,#020a2e,#003f7d 45%,#0a74c9 75%,#2cc4d4);background-size:220% 220%;animation:gs 14s ease-in-out infinite;color:#fff;border-radius:20px;padding:40px 20px}
+.cta h2{color:#fff}
+footer{text-align:center;color:var(--mu);padding:0 24px 40px;font-size:.9rem}
+@media(max-width:900px){
+.top{display:flex;align-items:center;gap:14px;position:fixed;top:0;left:0;right:0;z-index:20;background:var(--sb);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.top button{background:none;border:0;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;padding:4px 8px}
+.side{transform:translateX(-100%)}
+body.open .side{transform:none}
+body.open #ov{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25}
+main{margin-left:0;padding-top:calc(56px + env(safe-area-inset-top,0px))}
+.hero{padding-top:60px}
+}
+@keyframes gs{50%{background-position:100% 100%}}
+@keyframes fl{50%{transform:translate(40px,30px) scale(1.15)}}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:28px;margin-bottom:24px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#0a74c9,#2cc4d4,#7fdcdc)}
+.tile.top{background:linear-gradient(160deg,rgba(10,116,201,.16),rgba(44,196,212,.05)),var(--sf)}
+.tile h2{margin-bottom:12px}
+.tile h3{font-size:1.1rem;margin:26px 0 10px}
+.tile p{margin:0 0 12px}
+.kicker{display:block;font:600 .8rem var(--mono);color:var(--ac);margin-bottom:10px}
+.lead{font-size:1.15rem;line-height:1.7}
+.mu{color:var(--mu)}
+.outro{text-align:center;font-size:1.05rem;margin:22px 0 0!important}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mini{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;transition:opacity .6s,transform .25s,border-color .25s}
+.mini:hover{transform:translateY(-3px);border-color:#2cc4d4}
+.mini b{display:block;margin-bottom:4px}
+.mini span{color:var(--mu);font-size:.95rem}
+@media(max-width:600px){.tile{padding:20px}}
+</style>
+</head>
+<body>
+<header class="top"><button id="mb" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><span class="brand">Apex <i>Community</i></span></header>
+<div id="ov"></div>
+<nav class="side" id="side" aria-label="Menu principal">
+  <span class="brand">Apex <i>Community</i></span>
+  <a href="#accueil" data-nav="accueil">🏠 Accueil</a>
+  <a href="#documentation" data-nav="documentation">📚 Documentation</a>
+  <a class="join" data-invite target="_blank" rel="noopener">Rejoindre le Discord</a>
+</nav>
+
+<main>
+<section id="accueil">
+  <div class="hero">
+    <span class="tag">&lt;serveur-discord /&gt;</span>
+    <span class="brand">Apex <i>Community</i></span>
+    <p class="type">Apex Community, c’est <b id="tw"></b><span class="caret"></span></p>
+    <div class="btns"><a class="btn" data-invite target="_blank" rel="noopener">Rejoindre le serveur</a><a class="btn alt" href="#documentation">Voir la documentation</a></div>
+    <div class="term"><i>$</i>discord join apex-community<br><i>›</i>jeux · vocaux · DropIn · sécurité <b>✔ ok</b></div>
+  </div>
+  <div class="wrap">
+    <section class="blk">
+      <h2>Qui sommes-nous ?</h2>
+      <p>Apex Community est un serveur Discord pensé pour les joueurs : retrouver des amis, rencontrer de nouveaux partenaires de jeu, partager ses créations et ses meilleurs clips, le tout dans une ambiance respectueuse et sans toxicité. Que tu joues en compétitif, en détente ou en roleplay, sur PC, console ou mobile, tu as ta place ici.</p>
+    </section>
+
+    <section class="blk">
+      <h2>Ce que tu trouveras</h2>
+      <p>Tout ce qu’il faut pour jouer ensemble.</p>
+      <div class="grid">
+        <div class="card"><h3>🎙️ Un vocal par jeu</h3><p>Des salons vocaux dédiés à chaque jeu, pour toujours savoir où rejoindre tes partenaires.</p></div>
+        <div class="card"><h3>🤝 Programme DropIn</h3><p>Notre système pour trouver rapidement des joueurs, quel que soit le jeu, ton niveau ou ta plateforme.</p></div>
+        <div class="card"><h3>🎨 Créations et clips</h3><p>Des salons pour partager tes créations, tes clips et tes plus belles actions.</p></div>
+        <div class="card"><h3>💬 Une vraie communauté</h3><p>Discussions générales, médias, jeu de comptage, annonces et rôles à choisir.</p></div>
+        <div class="card"><h3>🛡️ Serveur protégé</h3><p>Vérification à l’arrivée, protection anti-raid, modération automatique et suivi par le staff.</p></div>
+        <div class="card"><h3>🎁 Soutiens le serveur</h3><p>Boosts et soutien : aide la communauté à grandir et à s’améliorer.</p></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>Nos jeux</h2>
+      <p>Un salon vocal Multigaming par jeu.</p>
+      <div class="chips"><span>🚘 Rocket League</span><span>⚽ FIFA/FC</span><span>🔫 Fortnite</span><span>💥 Wreckfest</span><span>✈️ MSFS</span><span>🏎️ Forza Horizon</span><span>🌐 Roblox</span><span>🛠️ Trailmakers</span><span>⛏️ Minecraft</span><span>🎯 Valorant</span><span>⚙️ BeamNG</span><span>🚛 ETS2</span><span>🚜 Farming Simulator</span><span>🕹️ Autres</span></div>
+    </section>
+
+    <section class="blk">
+      <h2>Visite du serveur</h2>
+      <p>Un serveur organisé en catégories claires.</p>
+      <div class="grid">
+        <div class="card"><h3>✈️ Aéroport</h3><ul><li>Arrivées</li><li>Départs</li></ul></div>
+        <div class="card"><h3>📜 Infos</h3><ul><li>Documentation</li><li>Règlement</li><li>Annonces</li><li>Rôles</li><li>Réseaux-Sociaux</li><li>Soutenir-le-serveur</li></ul></div>
+        <div class="card"><h3>🌍 Communauté</h3><ul><li>Général-1 et Général-2</li><li>Médias</li><li>Vos-Créations</li><li>Vos-Clips</li><li>Comptage</li><li>Boosts</li></ul></div>
+        <div class="card"><h3>🔊 Vocaux</h3><ul><li>Vocal-1, 2 et 3</li><li>Une catégorie en 48 kbps</li></ul></div>
+        <div class="card"><h3>🎮 Vocaux Multigaming</h3><ul><li>Un salon par jeu</li><li>Plus un salon « Autres »</li></ul></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>Rejoindre en 3 étapes</h2>
+      <ol class="steps">
+        <li><b>Rejoins le serveur</b> avec le bouton Discord.</li>
+        <li><b>Passe la vérification</b> : un captcha privé t’attend, tu as 10 minutes.</li>
+        <li><b>Lis le règlement</b>, choisis tes rôles et dis bonjour !</li>
+      </ol>
+    </section>
+
+    <section class="blk">
+      <h2>Un serveur sûr</h2>
+      <p>La tranquillité de tous passe avant tout.</p>
+      <div class="grid">
+        <div class="card"><h3>🔒 Captcha privé</h3><p>Chaque nouveau membre voit uniquement son propre captcha.</p></div>
+        <div class="card"><h3>🚨 Anti-raid</h3><p>Une arrivée massive de comptes déclenche une protection automatique.</p></div>
+        <div class="card"><h3>🤖 Modération automatique</h3><p>Spam, arnaques, invitations et mentions en masse sont filtrés.</p></div>
+        <div class="card"><h3>📋 Suivi du staff</h3><p>Avertissements, sanctions graduées et journal de sécurité.</p></div>
+      </div>
+    </section>
+
+    <div class="cta"><h2>Prêt à jouer ?</h2><p>Rejoins Apex Community et trouve ta team.</p><a class="btn" data-invite target="_blank" rel="noopener">Rejoindre le serveur</a></div>
+  </div>
+</section>
+
+<section id="documentation" hidden>
+  <div class="wrap">
+    <article class="tile top">
+      <span class="kicker">// documentation officielle</span>
+      <p class="lead">Bienvenue sur la <b>documentation officielle d’Apex Community</b>, le serveur multigaming pensé pour discuter, jouer, partager et s’entraider sans prise de tête, que tu viennes pour du compétitif, du roleplay, du build, des clips ou simplement chiller.</p>
+      <h3>🧭 À quoi sert cette documentation ?</h3>
+      <p class="mu">Cette doc te permet de prendre tes repères en quelques secondes :</p>
+      <div class="minis">
+        <div class="mini"><b>DropIn</b><span>Trouver rapidement des partenaires de jeu, quel que soit le jeu, ta plateforme ou ton niveau.</span></div>
+        <div class="mini"><b>SyncHelp</b><span>Demander de l’aide sur un build, un réglage, un setup, un plan de vol, de la logique/redstone ou un bug.</span></div>
+        <div class="mini"><b>Salons par jeu</b><span>Retrouver des espaces dédiés (Garage-Setups, Plans-De-Vol, Vos-Créations, Tournois, 🔴 redstone, etc.) pour garder chaque communauté lisible.</span></div>
+        <div class="mini"><b>Rôles &amp; Staff</b><span>Savoir qui gère quoi (#role), du Fondateur et Co-Fondateur / Admin au Responsable Modération, Modérateur, Animateur / Event et Helper / SyncHelp.</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <h2>🤝 Les bonnes manières</h2>
+      <p class="mu">Sur Apex Community, voici comment on joue ensemble :</p>
+      <div class="minis">
+        <div class="mini"><b>Respect et fair-play avant tout</b><span>Pas d’insultes, de harcèlement, de discrimination ou de toxicité, en écrit comme en vocal.</span></div>
+        <div class="mini"><b>Au bon endroit, au bon moment</b><span>Utilise DropIn pour recruter des mates, SyncHelp pour l’entraide et les salons dédiés pour tes clips ou setups.</span></div>
+        <div class="mini"><b>Zéro spam</b><span>Évite de repost en boucle, les pings abusifs ou la pub sauvage (liens/serveurs non autorisés).</span></div>
+        <div class="mini"><b>Contexte utile</b><span>Quand tu demandes de l’aide ou un groupe, précise le jeu, la plateforme, le mode et ce que tu as déjà testé.</span></div>
+        <div class="mini"><b>Bénévolat respecté</b><span>Les Helpers et la modération donnent de leur temps : reste patient, courtois et pense à dire merci quand c’est résolu.</span></div>
+        <div class="mini"><b>Décisions du staff</b><span>En cas de litige, passe par les tickets ou le Responsable Modération plutôt que d’alimenter le drama en public.</span></div>
+      </div>
+      <p class="outro"><b>Bonnes games à toi, et profite bien du lancement !</b></p>
+    </article>
+
+    <article class="tile">
+      <h2>📥 DropIn</h2>
+      <p><b>DropIn</b>, c’est le système d’Apex Community pour trouver rapidement des partenaires de jeu, quel que soit le jeu, ton niveau ou ta plateforme. Que tu cherches un duo pour du compétitif, un équipage pour du roleplay, des joueurs pour une session détente ou juste quelqu’un pour lancer une partie, tu es au bon endroit.</p>
+      <h3>🧩 Comment ça fonctionne ?</h3>
+      <ol class="steps">
+        <li>Publie ta demande dans le salon dédié en suivant le modèle ci-dessous.</li>
+        <li>Ajoute les bons tags pour que les autres membres puissent filtrer ton post facilement.</li>
+        <li>Réponds ou rejoins le vocal avec les joueurs intéressés.</li>
+      </ol>
+      <h3>📋 Modèle de publication conseillé</h3>
+      <pre class="tpl" id="tpl-drop">Jeu : (ex. Rocket League, Minecraft, Trailmakers, Flight Simulator…)
+Type de session : (Compétitif / Détente / Roleplay / Entraînement / Découverte…)
+Plateforme &amp; Crossplay : (PC, PlayStation, Xbox, Mobile, Crossplay activé ou non)
+Niveau / Rang : (Débutant, intermédiaire, rang précis, ou « Tous niveaux »)
+Micro : (Oui / Non / Vocal uniquement)
+Disponibilité : (Maintenant, ce soir, horaires précis…)</pre>
+      <button class="btn" data-copy="tpl-drop">Copier le modèle</button>
+      <h3>📌 Règles rapides</h3>
+      <div class="minis">
+        <div class="mini"><b>Sois précis</b><span>Plus ton message est clair, plus tu trouveras vite des joueurs qui te correspondent.</span></div>
+        <div class="mini"><b>Évite le spam</b><span>Pas besoin de repost toutes les 10 minutes : mets ton message à jour ou supprime-le une fois ton groupe complet.</span></div>
+        <div class="mini"><b>Bonne ambiance obligatoire</b><span>Respect, fair-play et zéro toxicité.</span></div>
+      </div>
+    </article>
+
+    <article class="tile">
+      <h2>📖 SyncHelp</h2>
+      <p><b>SyncHelp</b>, c’est le système d’entraide d’Apex Community pour débloquer rapidement un problème, un build, un réglage ou une stratégie, quel que soit le jeu ou ton niveau. Que tu cherches un coup de main sur un setup voiture, un plan de vol, une logique/redstone, un bug ou une revue de game, tu es au bon endroit.</p>
+      <h3>🧩 Comment ça fonctionne ?</h3>
+      <ol class="steps">
+        <li>Publie ta demande dans le salon dédié en suivant le modèle ci-dessous.</li>
+        <li>Ajoute les bons tags ou mentions de jeu pour que les Helpers et membres concernés te repèrent vite.</li>
+        <li>Réponds dans le fil ou rejoins un vocal d’aide si le souci demande un partage d’écran.</li>
+      </ol>
+      <h3>📋 Modèle de publication conseillé</h3>
+      <pre class="tpl" id="tpl-sync">Jeu / Sujet : (ex. Trailmakers, Minecraft, MSFS, Forza Horizon, Discord / Bot...)
+Catégorie d’aide : (Build / Réglage / Logique &amp; Redstone / Bug / Stratégie / Setup...)
+Contexte : (ce que tu as déjà testé, version, plateforme, mods ou DLC)
+Ce que tu cherches : (explication, exemple, correction, partage d’écran)
+Urgence / Dispo : (Maintenant, ce soir, pas pressé...)</pre>
+      <button class="btn" data-copy="tpl-sync">Copier le modèle</button>
+      <h3>📌 Règles rapides</h3>
+      <div class="minis">
+        <div class="mini"><b>Donne du contexte</b><span>Une capture d’écran, un clip ou ton essai actuel font gagner énormément de temps.</span></div>
+        <div class="mini"><b>Évite le spam</b><span>Pas besoin de relancer toutes les 10 minutes : marque ton sujet comme résolu ou mets-le à jour une fois le problème réglé.</span></div>
+        <div class="mini"><b>Reste carré avec les Helpers</b><span>Ils donnent de leur temps bénévolement, donc politesse, patience et merci quand c’est bouclé.</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+<footer>© Apex Community · Serveur Discord de joueurs</footer>
+</main>
+
+<script>
+var INVITE_URL="https://discord.gg/"; // ← remplace par ton lien d’invitation permanent
+document.querySelectorAll("[data-invite]").forEach(function(a){a.href=INVITE_URL});
+
+var views=["accueil","documentation"];
+function closeMenu(){document.body.classList.remove("open");document.getElementById("mb").setAttribute("aria-expanded","false")}
+function route(){
+  var h=location.hash.slice(1);if(views.indexOf(h)<0)h="accueil";
+  views.forEach(function(v){
+    document.getElementById(v).hidden=(v!==h);
+    document.querySelector('[data-nav="'+v+'"]').classList.toggle("on",v===h);
+  });
+  closeMenu();window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+document.getElementById("mb").onclick=function(){var o=document.body.classList.toggle("open");this.setAttribute("aria-expanded",o)};
+document.getElementById("ov").onclick=closeMenu;
+addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+
+var rv=document.querySelectorAll(".blk>h2,.blk>p,.card,.steps li,.cta,.tile,.mini");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add("in");io.unobserve(el);setTimeout(function(){el.style.transitionDelay=""},1000)}})},{threshold:.1});
+  rv.forEach(function(el,n){el.classList.add("rv");el.style.transitionDelay=(n%4)*80+"ms";io.observe(el)});
+}
+
+var words=["ta communauté de joueurs.","un vocal pour chaque jeu.","des partenaires de jeu en un clic.","un serveur protégé et accueillant.","des clips, des créations et de la bonne humeur."];
+var tw=document.getElementById("tw");
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){tw.textContent=words[0]}
+else{
+  var w=0,i=0,del=false;
+  (function tick(){
+    var t=words[w];
+    i+=del?-1:1;tw.textContent=t.slice(0,i);
+    var d=del?30:60;
+    if(!del&&i===t.length){del=true;d=1800}
+    else if(del&&i===0){del=false;w=(w+1)%words.length;d=400}
+    setTimeout(tick,d);
+  })();
+}
+
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.onclick=function(){
+    var txt=document.getElementById(b.dataset.copy).textContent;
+    function say(m){var o=b.textContent;b.textContent=m;setTimeout(function(){b.textContent=o},1800)}
+    try{navigator.clipboard.writeText(txt).then(function(){say("Copié ✔")},function(){say("Copie impossible")})}catch(e){say("Copie impossible")}
+  };
+});
+</script>
+</body>
+</html>
